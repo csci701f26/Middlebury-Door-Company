@@ -1,0 +1,22 @@
+name: Merged Pull Request
+
+on:
+ push:
+  branches: main
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout Repository
+      uses: actions/checkout@v3
+    - name: Step 1
+      run: |
+        echo "Running Step 1"
+    - name: Step 2
+      run: |
+        echo "Running Step 2"
