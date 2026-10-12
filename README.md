@@ -1,9 +1,31 @@
-# [Project Title]
+# Middlebury Door Company
+
 ## Middlebury College, CSCI 701 (Senior Seminar, Fall 2026)
 
-This is your main project README which will contain instructions on how to build and run your project. You can delete and overwrite the contents of this README file at any point. We'll talk about what should be included in this file later in the semester.
+## Danny Smith, Cal Chang
 
-This initial project template contains a few workflows (defined in `.github/workflows`) to help with your project development:
+This senior project will build on both hardware and networking security aspects from multiple past CS classes, including Software Dev, Embedded Systems, and more. We will be building a physical system that interfaces with a door handle, and an accompanying application that communicates securely over Wifi to control the device.
+
+## Wiring Diagram
+
+![Wiring Diagram Here](images/Middlebury-Door-Company-circuit.jpg)
+
+## Bill of Materials
+
+| Item                 | Supplier | Cost        | Store link                            |
+| -------------------- | -------- | ----------- | ------------------------------------- |
+| Huzzah32 MCU         | Adafruit | $19.95      | https://www.adafruit.com/product/3405 |
+| Battery Pack         | Amazon   | $21.99      | https://www.amazon.com/dp/B0F73TBQP8  |
+| Motor                | Adafruit | $14.00      | https://www.adafruit.com/product/324  |
+| Motor Controller     | Adafruit | $8.95       | https://www.adafruit.com/product/6121 |
+| 3x Voltage Regulator | Adafruit | $3.75       | https://www.adafruit.com/product/2165 |
+| Accelerometer        | Adafruit | $4.95       | https://www.adafruit.com/product/2809 |
+| Rubber Cord          | Amazon   | $12.99      | https://www.amazon.com/dp/B07NYTJ3LP  |
+| Mounting Strips      | Amazon   | $24.99      | https://www.amazon.com/dp/B0FD58DP16  |
+| Shipping & Handling  | ---      | $16.32      | ---                                   |
+| **Total**            | —        | **$113.73** |                                       |
+
+---
 
 1. `checks.yml`: A workflow that runs anytime a PR is opened, or a new commit is pushed to a branch with an open PR. At some point in the semester, please modify/add steps for the checks you wish to run (e.g. adding checks for tests & style). Your repository is configured to require all status checks to pass before merging a PR.
 
