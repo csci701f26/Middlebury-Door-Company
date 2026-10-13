@@ -1,4 +1,5 @@
 #include <Arduino.h>
+#include "accelerometer.h"
 
 #define LED_PIN 13
 
@@ -6,6 +7,17 @@ void setup()
 {
   Serial.begin(115200);
   pinMode(LED_PIN, OUTPUT);
+
+  // if (!init_ACC()) {
+  //   Serial.println("LIS3DH not found, check wiring");
+  //   while (true) delay(10);
+  // }
+
+  // set up/init motor pins
+
+  // set state to IDLE
+
+  // network stuff.
 }
 
 void loop()
@@ -15,4 +27,15 @@ void loop()
   delay(5000);
   digitalWrite(LED_PIN, LOW);
   delay(5000);
+
+  // float x, y, z;
+  // read_ACC(x, y, z);
+  // Serial.printf("x=%.2f y=%.2f z=%.2f\n", x, y, z);
+  // delay(100);
+
+  // check for commands about state:
+  //   idle -> nothing
+  //   unlocking -> run motor for x time, move to open
+  //   open -> wait for time, also check acc?
+  //   locking -> run motor for x time, move to idle
 }
