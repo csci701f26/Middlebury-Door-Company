@@ -1,0 +1,39 @@
+┌──────────────────────────────────────────────────────────────────┐
+│ IDLE                                                             │
+│ - Cord slack, no power to motor                                  │
+│ - Waiting for an unlock command (some level of sleep?)           │
+│ - Periodic accelerometer check                                   │
+│          - estimate state of door                                │
+└──────────────────────────────────────────────────────────────────┘
+                      |
+                      | Unlock command
+                      v
+┌──────────────────────────────────────────────────────────────────┐
+│ UNLOCKING                                                        │
+│ - Enable motor to pull cord X steps                              │
+│ - Poll accelerometer                                             │
+└──────────────────────────────────────────────────────────────────┘
+                      |
+                      | Pull finished
+                      v
+┌──────────────────────────────────────────────────────────────────┐
+│ UNLOCKED                                                         │
+│ - Motor stays enabled, holding the cord (door can be opened)     │
+│ - Start wait timer                                               │
+│                                                                  │
+│ Leave when ANY of these happen:                                  │
+│ - Door detected closed (limited to no acc. motion)               │
+│ - Lock command                                                   │
+│ - Some time is reached                                           │
+└──────────────────────────────────────────────────────────────────┘
+                      |
+                      | Door closed/lock/timeout
+                      v
+┌──────────────────────────────────────────────────────────────────┐
+│ RELEASING                                                        │
+│ - Unwind cord back to position 0 (some slack)                    │
+└──────────────────────────────────────────────────────────────────┘
+                      |
+                      | Unwind finished
+                      v
+                 Back to IDLE
