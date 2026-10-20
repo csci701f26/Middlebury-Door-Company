@@ -6,7 +6,7 @@
 │          - estimate state of door                                │
 └──────────────────────────────────────────────────────────────────┘
                       |
-                      | Unlock command
+                      | Unlock command (if accelerometer agrees)
                       v
 ┌──────────────────────────────────────────────────────────────────┐
 │ UNLOCKING                                                        │
@@ -22,7 +22,7 @@
 │ - Start wait timer                                               │
 │                                                                  │
 │ Leave when ANY of these happen:                                  │
-│ - Door detected closed (limited to no acc. motion)               │
+│ - Door detected closed (estimate from min time + accelerometer)  │
 │ - Lock command                                                   │
 │ - Some time is reached                                           │
 └──────────────────────────────────────────────────────────────────┘
