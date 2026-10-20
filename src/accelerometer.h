@@ -1,7 +1,7 @@
 #ifndef ACCELEROMETER_H
 #define ACCELEROMETER_H
 
-// Starts the sensos
+// Starts the sensor
 bool init_ACC();
 
 // Reads the current acceleration in m/s^2
