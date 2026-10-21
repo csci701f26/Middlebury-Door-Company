@@ -34,24 +34,30 @@ void setup()
 
 void loop()
 {
-  // Serial.println("Toggling LED...");
-  // digitalWrite(LED_PIN, HIGH);
-  // delay(5000);
-  // digitalWrite(LED_PIN, LOW);
-  // delay(5000);
-  // float x, y, z;
-  // read_ACC(x, y, z);
-  // Serial.printf("x=%.2f y=%.2f z=%.2f\n", x, y, z);
-  // delay(100);
 
-  // check for commands about state:
-  //   idle -> nothing
-  //   unlocking -> run motor for x time, move to open
-  //   open -> wait for time, also check acc?
-  //   locking -> run motor for x time, move to idle
+  /*
+      check for commands about state:
+      idle -> nothing
+      unlocking -> run motor for x time, move to open
+      open -> wait for time, also check acc?
+      locking -> run motor for x time, move to idle
+  */
 
+  // test accelerometer
   float x, y, z;
   read_ACC(x, y, z);
+  Serial.printf("x=%.2f y=%.2f z=%.2f\n", x, y, z);
 
+  // run motor for 5 seconds
   motorEnable(true);
+  motorRunForward();
+  delay(5000);
+  motorStop();
+
+  // move motor home, wait, move it elsewhere
+  motorMoveTo(0);
+  delay(1000);
+  motorMoveTo(1000);
+
+  motorEnable(false);
 }

@@ -8,7 +8,7 @@ This senior project will build on both hardware and networking security aspects 
 
 ## Wiring Diagram
 
-![Wiring Diagram Here](images/Middlebury-Door-Company-circuit.jpg)
+![Wiring Diagram Here](images/Middlebury-Door-Company-circuit2.png)
 
 ## Bill of Materials
 
