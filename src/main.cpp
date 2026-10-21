@@ -7,8 +7,8 @@
 #define ACCEL_X_THRESHOLD 2.0f
 #define LED_PIN 13
 
-const char* ssid = "Middlebury-IoT";
-const char* password = "bumbler10lachsa";
+const char *ssid = "Middlebury-IoT";
+const char *password = "bumbler10lachsa";
 static bool spinning = false;
 
 void setup()
@@ -30,22 +30,18 @@ void setup()
   }
 
   motorEnable(true);
-    // while (true)
-    //   delay(10);
-  }
-
-  // set up/init motor pins
-
   // set state to IDLE
 
   // network stuff.
   WiFi.mode(WIFI_STA);
   WiFi.begin(ssid, password);
-  while (WiFi.status() != WL_CONNECTED) {
+  while (WiFi.status() != WL_CONNECTED)
+  {
     delay(500);
     Serial.print(".");
   }
-  if (WiFi.status() == WL_CONNECTED) {
+  if (WiFi.status() == WL_CONNECTED)
+  {
     Serial.println("WiFi Connected!");
     Serial.print("IP Address: ");
     Serial.println(WiFi.localIP());
