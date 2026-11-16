@@ -27,6 +27,21 @@ This senior project will build on both hardware and networking security aspects 
 
 ---
 
+## Progress Progression
+
+From the hardware perspective, we started wiring each component individually before creating and designing the enclosure, then combining them.
+
+Accelerometer wiring:
+![accelerometor Wiring](/images/accWiring.jpeg)
+
+Motor + motor controller Wiring:
+![Motor wiring](/images/sketchyWiring.jpeg)
+
+Initial Box design:
+![First Round of Box](/images/box-with-spool.jpeg)
+
+---
+
 1. `checks.yml`: A workflow that runs anytime a PR is opened, or a new commit is pushed to a branch with an open PR. At some point in the semester, please modify/add steps for the checks you wish to run (e.g. adding checks for tests & style). Your repository is configured to require all status checks to pass before merging a PR.
 
 2. `merge.yml`: A workflow that runs when a commit is pushed to the `main` branch, like when a Pull Request is merged. If you need to deploy your project, you should add some steps in this file.
