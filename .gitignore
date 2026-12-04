@@ -4,5 +4,6 @@
 .vscode/launch.json
 .vscode/ipch
 .DS_Store
+config.h
 
 #credit to Callum Chang
