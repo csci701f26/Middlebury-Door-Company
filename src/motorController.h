@@ -5,11 +5,11 @@
 
 #include <Arduino.h>
 
-#define MOTOR_PIN_STEP 14
-#define MOTOR_PIN_DIR 32
+#define MOTOR_PIN_STEP 32
+#define MOTOR_PIN_DIR 14
 #define MOTOR_PIN_EN 33
 
-#define MOTOR_SPEED_SPS 400 // steps per second, can go up when i have full power not 5v
+#define MOTOR_SPEED_SPS 1200
 #define MOTOR_ACCEL_SPS2 800
 
 bool init_motor();

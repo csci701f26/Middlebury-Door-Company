@@ -12,9 +12,9 @@ bool init_motor()
     {
         return false;
     }
-    stepper->setDirectionPin(MOTOR_PIN_DIR); // if it spins the wrong way, false
-    stepper->setEnablePin(MOTOR_PIN_EN);     // active LOW by default
-    stepper->setAutoEnable(false);           // we control enable ourselves
+    stepper->setDirectionPin(MOTOR_PIN_DIR, false); // if it spins the wrong way, false
+    stepper->setEnablePin(MOTOR_PIN_EN);            // active LOW by default
+    stepper->setAutoEnable(false);                  // we control enable ourselves
     stepper->setSpeedInHz(MOTOR_SPEED_SPS);
     stepper->setAcceleration(MOTOR_ACCEL_SPS2);
     stepper->setCurrentPosition(0);

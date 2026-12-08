@@ -1,6 +1,6 @@
 #include <Arduino.h>
 #include "accelerometer.h"
-// #include "motorController.h"
+#include "motorController.h"
 #include <WiFi.h>
 #include <PubSubClient.h>
 // #include "WiFiClientSecure.h"
@@ -19,9 +19,11 @@ const char *topic = "test/topic";
 const char *mqtt_username = "esp32";
 const char *mqtt_password = "M1ddD00rs";
 const int mqtt_port = 1883;
+bool doorFacts;
 
 WiFiClient WiFiCli;
-void callback(char* topic, byte* payload, unsigned int length) {
+void callback(char *topic, byte *payload, unsigned int length)
+{
   // handle message arrived
   Serial.println("received a message");
 }
@@ -40,33 +42,111 @@ void setup()
   Serial.println((int)reason);
 
   // Connect to WiFi access point.
-  Serial.println(); Serial.println();
+  Serial.println();
+  Serial.println();
   Serial.print("Connecting to ");
   Serial.println(WIFI_SSID);
 
   WiFi.mode(WIFI_STA);
   WiFi.begin(WIFI_SSID, WIFI_PASS);
 
-  while (WiFi.status() != WL_CONNECTED) {
+  while (WiFi.status() != WL_CONNECTED)
+  {
     delay(500);
     Serial.print(".");
   }
   Serial.println();
 
   Serial.println("WiFi connected");
-  Serial.println("IP address: "); Serial.println(WiFi.localIP());
+  Serial.println("IP address: ");
+  Serial.println(WiFi.localIP());
 
   // Connect to MQTT broker
   // client.setServer(mqtt_broker, mqtt_port);
   // client.setCallback(callback);
   Serial.println("Connecting to MQTT broker");
-  if (client.connect("espClient", mqtt_username, mqtt_password)) {
+  if (client.connect("espClient", mqtt_username, mqtt_password))
+  {
     Serial.println(client.state());
     client.publish(topic, "hello world");
     Serial.println("Published topic");
     delay(500);
     client.subscribe("esp/topic");
   }
+
+  Serial.begin(115200);
+  // pinMode(LED_PIN, OUTPUT);
+  Serial.println("hi");
+
+  if (!init_ACC())
+  {
+    Serial.println("LIS3DH not found, check wiring");
+    delay(10);
+  }
+
+  if (!init_motor())
+  {
+    Serial.println("Motor setup failed");
+    delay(10);
+  }
+
+  motorEnable(true);
+}
+
+bool openDoor(long steps)
+{
+  motorEnable(true);
+  // with box 16 inches below door handle fulcrum, need 16.9 cord inches
+  // pulled down, 11.2 inches of cord pulled up, so 5.7 inches of cord movement
+  // 1200 steps per revolution
+  motorMoveTo(steps);
+
+  while (motorIsMoving())
+  {
+    client.loop();
+    delay(5);
+  }
+
+  delay(2000); // wait for motor movement
+
+  // get the average acceleration (accounts for general jittery stuff)
+  float bx = 0, by = 0, bz = 0;
+  float x, y, z;
+  for (int i = 0; i < 10; i++)
+  {
+    read_ACC(x, y, z);
+    bx += x;
+    by += y;
+    bz += z;
+    delay(20);
+  }
+  bx /= 10;
+  by /= 10;
+  bz /= 10;
+
+  bool moved = false;
+  uint32_t start = millis();
+  while (millis() - start < 30000)
+  {
+    // i think i should be calling this but it might be a different client function
+    client.loop();
+    read_ACC(x, y, z);
+    float change = sqrtf((x - bx) * (x - bx) + (y - by) * (y - by) + (z - bz) * (z - bz));
+    if (change > 1.0f)
+    {
+      moved = true;
+      break;
+    }
+    delay(20);
+  }
+
+  motorMoveTo(-steps * 0.75);
+  while (motorIsMoving())
+  {
+    client.loop();
+    delay(5);
+  }
+  return moved;
 }
 
 void loop()
@@ -74,9 +154,19 @@ void loop()
   // Server stuff
   client.loop();
   // io.run();
+
+  /*
+    check for commands about state:
+    idle -> nothing
+    unlocking -> run motor for x time, move to open
+    open -> wait for time, also check acc?
+    locking -> run motor for x time, move to idle
+*/
+
+  doorFacts = openDoor(3600);
+  while (true)
+    ;
 }
-
-
-//esp32
-//M1ddD00rs
-//MQTT broker running at 73.17.42.163:1883
+// esp32
+// M1ddD00rs
+// MQTT broker running at 73.17.42.163:1883
