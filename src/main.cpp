@@ -3,6 +3,8 @@
 // #include "motorController.h"
 #include <WiFi.h>
 #include <PubSubClient.h>
+#include <bits/stdc++.h>
+#include <string.h>
 // #include "WiFiClientSecure.h"
 #include "config.h"
 
@@ -15,7 +17,7 @@
 
 // MQTT Broker
 const char *mqtt_broker = "73.17.42.163";
-const char *topic = "test/topic";
+const char *topic = "esp/topic";
 const char *mqtt_username = "esp32";
 const char *mqtt_password = "M1ddD00rs";
 const int mqtt_port = 1883;
@@ -23,7 +25,34 @@ const int mqtt_port = 1883;
 WiFiClient WiFiCli;
 void callback(char* topic, byte* payload, unsigned int length) {
   // handle message arrived
-  Serial.println("received a message");
+  Serial.print("Message arrived in topic: ");
+  Serial.println(topic);
+  
+  char message[length + 1];
+  memcpy(message, payload, length);
+  message[length] = '\0';
+
+  int parameters[1024];
+  std::string s;
+  std::stringstream ss(message);
+
+  int c = 0;
+  while (std::getline(ss, s, ' ')) {
+    try {
+      if (!isdigit(s[0])) {
+        throw 1;
+      }
+      parameters[c] = std::stoi(s);
+    }
+    catch (int errnum) {
+      Serial.println("Please pass parameters in the correct format: motor steps, motor speed");
+      break;
+    }
+
+    Serial.println(parameters[c]);
+    c++;
+    // Here you could call the function to the motor and pass it parameters[0] and parameters[1] for steps and speed respectively
+  }
 }
 
 PubSubClient client(mqtt_broker, mqtt_port, callback, WiFiCli);
@@ -32,7 +61,7 @@ void setup()
 {
   Serial.begin(115200);
   // pinMode(LED_PIN, OUTPUT);
-  Serial.println("hi");
+  Serial.println("ESP on");
 
   esp_reset_reason_t reason = esp_reset_reason();
 
@@ -62,10 +91,10 @@ void setup()
   Serial.println("Connecting to MQTT broker");
   if (client.connect("espClient", mqtt_username, mqtt_password)) {
     Serial.println(client.state());
-    client.publish(topic, "hello world");
-    Serial.println("Published topic");
     delay(500);
     client.subscribe("esp/topic");
+    Serial.print("Subscribed to topic: ");
+    Serial.println(topic);
   }
 }
 
