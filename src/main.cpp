@@ -24,6 +24,7 @@ const int mqtt_port = 1883;
 bool doorFacts;
 
 bool openDoor(long steps, long speed);
+void publishMessage(char* topic, char* message);
 
 WiFiClient WiFiCli;
 void callback(char *topic, byte *payload, unsigned int length)
@@ -31,6 +32,7 @@ void callback(char *topic, byte *payload, unsigned int length)
   // handle message arrived
   Serial.print("Message arrived in topic: ");
   Serial.println(topic);
+  publishMessage("esp/output", "Message received");
 
   char message[length + 1];
   memcpy(message, payload, length);
@@ -128,6 +130,10 @@ void setup()
   }
 
   motorEnable(true);
+}
+
+void publishMessage(char* topic, char* message) {
+  client.publish(topic, message);
 }
 
 bool openDoor(long steps, long speed)
