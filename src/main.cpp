@@ -97,6 +97,7 @@ void setup()
   Serial.println();
 
   Serial.println("WiFi connected");
+  publishMessage("esp/output", "WiFi connected");
   Serial.println("IP address: ");
   Serial.println(WiFi.localIP());
 
@@ -109,6 +110,7 @@ void setup()
     Serial.println(client.state());
     delay(500);
     client.subscribe("esp/topic");
+    publishMessage("esp/output", "Subscribed to topic");
     Serial.print("Subscribed to topic: ");
     Serial.println(topic);
   }
@@ -138,6 +140,7 @@ void publishMessage(char* topic, char* message) {
 
 bool openDoor(long steps, long speed)
 {
+  publishMessage("esp/output", "Opening door");
   motorEnable(true);
   setMotorSpeed(speed);
   // with box 16 inches below door handle fulcrum, need 16.9 cord inches
@@ -207,9 +210,9 @@ void loop()
     locking -> run motor for x time, move to idle
 */
 
-  doorFacts = openDoor(3600, 1200);
-  while (true)
-    ;
+  // doorFacts = openDoor(3600, 1200);
+  // while (true)
+  //   ;
 }
 // esp32
 // M1ddD00rs
