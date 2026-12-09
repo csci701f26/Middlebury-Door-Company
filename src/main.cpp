@@ -55,13 +55,15 @@ void callback(char *topic, byte *payload, unsigned int length)
     }
     catch (int errnum)
     {
-      Serial.println("Please pass parameters in the correct format: motor steps, motor speed");
+      Serial.println("Please pass parameters in the correct format: motor steps motor speed");
+      publishMessage("esp/output", "Please pass parameters in the correct format: motor steps motor speed");
       break;
     }
 
     Serial.println(parameters[c]);
     c++;
     // 4200, 1200
+    publishMessage("esp/output", "Calling open door function");
     openDoor(parameters[0], parameters[1]);
     // Here you could call the function to the motor and pass it parameters[0] and parameters[1] for steps and speed respectively
   }
