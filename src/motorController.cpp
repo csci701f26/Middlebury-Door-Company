@@ -62,3 +62,10 @@ int32_t motorPosition()
 {
     return stepper ? stepper->getCurrentPosition() : 0;
 }
+
+void setMotorSpeed(int32_t speed)
+{
+    if (!stepper)
+        return;
+    stepper->setSpeedInHz(speed);
+}

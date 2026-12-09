@@ -23,6 +23,8 @@ const char *mqtt_password = "M1ddD00rs";
 const int mqtt_port = 1883;
 bool doorFacts;
 
+bool openDoor(long steps, long speed);
+
 WiFiClient WiFiCli;
 void callback(char *topic, byte *payload, unsigned int length)
 {
@@ -57,6 +59,8 @@ void callback(char *topic, byte *payload, unsigned int length)
 
     Serial.println(parameters[c]);
     c++;
+    // 4200, 1200
+    openDoor(parameters[0], parameters[1]);
     // Here you could call the function to the motor and pass it parameters[0] and parameters[1] for steps and speed respectively
   }
 }
@@ -126,9 +130,10 @@ void setup()
   motorEnable(true);
 }
 
-bool openDoor(long steps)
+bool openDoor(long steps, long speed)
 {
   motorEnable(true);
+  setMotorSpeed(speed);
   // with box 16 inches below door handle fulcrum, need 16.9 cord inches
   // pulled down, 11.2 inches of cord pulled up, so 5.7 inches of cord movement
   // 1200 steps per revolution
@@ -196,7 +201,7 @@ void loop()
     locking -> run motor for x time, move to idle
 */
 
-  doorFacts = openDoor(3600);
+  doorFacts = openDoor(3600, 1200);
   while (true)
     ;
 }

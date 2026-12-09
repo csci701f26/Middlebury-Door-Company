@@ -26,5 +26,6 @@ void motorStop();
 
 bool motorIsMoving();
 int32_t motorPosition();
+void setMotorSpeed(int32_t speed);
 
 #endif
