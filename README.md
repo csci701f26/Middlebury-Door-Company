@@ -1,8 +1,10 @@
 # Middlebury Door Company
 
-## Middlebury College, CSCI 701 (Senior Seminar, Fall 2026)
+### Middlebury College, CSCI 701 (Senior Seminar, Fall 2026)
 
-## Danny Smith, Cal Chang
+### Danny Smith, Cal Chang
+
+## Abstract
 
 This senior project will build on both hardware and networking security aspects from multiple past CS classes, including Software Dev, Embedded Systems, and more. We will be building a physical system that interfaces with a door handle, and an accompanying application that communicates securely over Wifi to control the device.
 
@@ -65,6 +67,10 @@ Final box design:
 Installed on door:
 ![Box on door](/images/boxOnDoor.jpeg)
 ![Open box on door](/images/OpenBoxonDoor.jpeg)
+
+## License:
+
+This project is licensed under the Apache 2.0 License - see the [LICENSE](LICENSE) file for details.
 
 ## Sources:
 
