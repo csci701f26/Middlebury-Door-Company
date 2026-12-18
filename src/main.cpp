@@ -21,7 +21,9 @@ const char *topic = "esp/topic";
 const int mqtt_port = 1883;
 bool doorFacts;
 
-bool openDoor(long steps, long speed);
+bool forward = true;
+bool openDoor();
+bool toggleMotor();
 void publishMessage(char *topic, char *message);
 
 WiFiClient WiFiCli;
@@ -55,7 +57,8 @@ void callback(char *topic, byte *payload, unsigned int length)
     {
       Serial.println("Please pass parameters in the correct format: motor steps motor speed");
       publishMessage("esp/output", "Please pass parameters in the correct format: motor steps motor speed");
-      openDoor(parameters[0], parameters[1]);
+      // toggleMotor();
+      openDoor();
       break;
     }
 
@@ -64,8 +67,8 @@ void callback(char *topic, byte *payload, unsigned int length)
     // 4200, 1200
     publishMessage("esp/output", "Calling open door function");
     Serial.println("got it on my end!");
-    openDoor(parameters[0], parameters[1]);
-    // Here you could call the function to the motor and pass it parameters[0] and parameters[1] for steps and speed respectively
+    openDoor();
+    // toggleMotor();
   }
 }
 
@@ -133,6 +136,7 @@ void setup()
   }
 
   motorEnable(true);
+  motorMoveTo(0);
 }
 
 void publishMessage(char *topic, char *message)
@@ -140,29 +144,18 @@ void publishMessage(char *topic, char *message)
   client.publish(topic, message);
 }
 
-bool openDoor(long steps, long speed)
+bool openDoor()
 {
   publishMessage("esp/output", "Opening door");
   motorEnable(true);
-  setMotorSpeed(speed);
   // with box 16 inches below door handle fulcrum, need 16.9 cord inches
   // pulled down, 11.2 inches of cord pulled up, so 5.7 inches of cord movement
   // 1200 steps per revolution
   publishMessage("esp/output", "moving motor\n");
-  // motorMoveTo(-2000);
-  motorRunForward();
-  delay(2000);
-  motorStop();
-  delay(2000);
+  motorMoveTo(4600);
+  delay(12000);
+  publishMessage("esp/output", "STOPPP STOPPPP STOPPPPPPP AHHHHHHH\n");
 
-  uint32_t t0 = millis();
-  while (motorPosition() != steps && millis() - t0 < 10000)
-  {
-    client.loop();
-    delay(5);
-  }
-
-  delay(2000); // wait for motor movement
   publishMessage("esp/output", "wait for 30/movement\n");
   // get the average acceleration (accounts for general jittery stuff)
   float bx = 0, by = 0, bz = 0;
@@ -195,13 +188,32 @@ bool openDoor(long steps, long speed)
   }
   publishMessage("esp/output", "closing door\n");
   motorMoveTo(0);
-  uint32_t t1 = millis();
-  while (motorPosition() != 0 && millis() - t1 < 10000)
+  delay(12000);
+  return true;
+}
+
+bool toggleMotor()
+{
+  publishMessage("esp/output", "Calling toggle function");
+  if (motorIsMoving())
   {
-    client.loop();
-    delay(5);
+    motorStop();
+    return false;
   }
-  return moved;
+  else
+  {
+    if (forward)
+    {
+      motorRunForward();
+      forward = false;
+    }
+    else
+    {
+      motorRunBackward();
+      forward = true;
+    }
+    return true;
+  }
 }
 
 void loop()

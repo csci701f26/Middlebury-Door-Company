@@ -9,8 +9,8 @@
 #define MOTOR_PIN_DIR 14
 #define MOTOR_PIN_EN 33
 
-#define MOTOR_SPEED_SPS 1200
-#define MOTOR_ACCEL_SPS2 800
+#define MOTOR_SPEED_SPS 50
+#define MOTOR_ACCEL_SPS2 50
 
 bool init_motor();
 
@@ -20,6 +20,8 @@ void motorMoveTo(int32_t steps);
 
 // spin continuously (position keeps counting up) until motorStop() is called
 void motorRunForward();
+
+void motorRunBackward();
 
 // slow down and stop wherever it is
 void motorStop();
