@@ -49,9 +49,17 @@ Final box design:
 Installed on door:
 ![Box on door](/images/boxOnDoor.jpeg)
 
+## Demo:
+
+See a video demo linked [here](https://youtube.com/shorts/yl-CzsUjoT4?feature=share).
+
 ---
 
 ## Usage and Installation
+
+While installed, you can operate the system by going to cachang.uk and entering the correct username and password. When you click submit, the server will connect to the mqtt broker and instruct the ESP32 to run the motor. The website is unfortunately unreachable on college WiFi due to being on http instead of https. This was done due to constraints around communicating from secure https to insecure ws (web socket).
+
+To install on a door, put command strips under the handle, so the box sits roughly 12-16 inches underneath the handle. Take the rope or cord from the motor and tie it around the end of the door handle. To get accurate timing and spacing, comment out the `openDoor` function and uncomment `toggleDoor`. This allows you more fine control of the motor to determine the speed and delays needed for your door. We understand this is not the easiest or smoothest installation process, but since the device is specific to our door, it was not made with future installation in mind.
 
 ---
 

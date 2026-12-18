@@ -46,6 +46,13 @@ void motorRunForward()
     stepper->runForward();
 }
 
+void motorRunBackward()
+{
+    if (!stepper)
+        return;
+    stepper->runBackward();
+}
+
 void motorStop()
 {
     if (!stepper)
