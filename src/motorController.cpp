@@ -46,6 +46,13 @@ void motorRunForward()
     stepper->runForward();
 }
 
+void motorRunBackward()
+{
+    if (!stepper)
+        return;
+    stepper->runBackward();
+}
+
 void motorStop()
 {
     if (!stepper)
@@ -58,7 +65,7 @@ bool motorIsMoving()
     return stepper && stepper->isRunning();
 }
 
-int32_t motorPosition()
+int motorPosition()
 {
     return stepper ? stepper->getCurrentPosition() : 0;
 }
