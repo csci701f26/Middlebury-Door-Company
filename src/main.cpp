@@ -143,7 +143,6 @@ void publishMessage(char *topic, char *message)
 bool openDoor(long steps, long speed)
 {
   publishMessage("esp/output", "Opening door");
-  Serial.println("opening door");
   motorEnable(true);
   setMotorSpeed(speed);
   // with box 16 inches below door handle fulcrum, need 16.9 cord inches
@@ -218,6 +217,10 @@ void loop()
     open -> wait for time, also check acc?
     locking -> run motor for x time, move to idle
 */
+
+  // doorFacts = openDoor(3600, 1200);
+  // while (true)
+  //   ;
 }
 // esp32
 // M1ddD00rs
