@@ -64,7 +64,7 @@ Final box design:
 
 Installed on door:
 ![Box on door](/images/boxOnDoor.jpeg)
-![Open box on door](/images/OpenBoxOnDoor.jpeg)
+![Open box on door](/images/OpenBoxonDoor.jpeg)
 
 ## Sources:
 
