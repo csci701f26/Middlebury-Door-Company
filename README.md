@@ -55,6 +55,8 @@ Installed on door:
 
 ---
 
+While installed, you can operate the system by going to cachang.uk and entering the correct username and password. When you click submit, the server will connect to the mqtt broker and instruct the ESP32 to run the motor. The website is unfortunately unreachable on college WiFi due to being on http instead of https. This was done due to constraints around communicating from secure https to insecure ws.
+
 1. `checks.yml`: A workflow that runs anytime a PR is opened, or a new commit is pushed to a branch with an open PR. At some point in the semester, please modify/add steps for the checks you wish to run (e.g. adding checks for tests & style). Your repository is configured to require all status checks to pass before merging a PR.
 
 2. `merge.yml`: A workflow that runs when a commit is pushed to the `main` branch, like when a Pull Request is merged. If you need to deploy your project, you should add some steps in this file.
