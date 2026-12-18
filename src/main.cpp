@@ -18,12 +18,11 @@
 // MQTT Broker
 const char *mqtt_broker = "73.17.42.163";
 const char *topic = "esp/topic";
-const char *mqtt_username = "esp32";
-const char *mqtt_password = "M1ddD00rs";
 const int mqtt_port = 1883;
 bool doorFacts;
 
 bool openDoor(long steps, long speed);
+void publishMessage(char *topic, char *message);
 
 WiFiClient WiFiCli;
 void callback(char *topic, byte *payload, unsigned int length)
@@ -31,6 +30,7 @@ void callback(char *topic, byte *payload, unsigned int length)
   // handle message arrived
   Serial.print("Message arrived in topic: ");
   Serial.println(topic);
+  publishMessage("esp/output", "Message received");
 
   char message[length + 1];
   memcpy(message, payload, length);
@@ -53,13 +53,17 @@ void callback(char *topic, byte *payload, unsigned int length)
     }
     catch (int errnum)
     {
-      Serial.println("Please pass parameters in the correct format: motor steps, motor speed");
+      Serial.println("Please pass parameters in the correct format: motor steps motor speed");
+      publishMessage("esp/output", "Please pass parameters in the correct format: motor steps motor speed");
+      openDoor(parameters[0], parameters[1]);
       break;
     }
 
     Serial.println(parameters[c]);
     c++;
     // 4200, 1200
+    publishMessage("esp/output", "Calling open door function");
+    Serial.println("got it on my end!");
     openDoor(parameters[0], parameters[1]);
     // Here you could call the function to the motor and pass it parameters[0] and parameters[1] for steps and speed respectively
   }
@@ -95,6 +99,7 @@ void setup()
   Serial.println();
 
   Serial.println("WiFi connected");
+  publishMessage("esp/output", "WiFi connected");
   Serial.println("IP address: ");
   Serial.println(WiFi.localIP());
 
@@ -102,17 +107,17 @@ void setup()
   // client.setServer(mqtt_broker, mqtt_port);
   // client.setCallback(callback);
   Serial.println("Connecting to MQTT broker");
-  if (client.connect("espClient", mqtt_username, mqtt_password))
+  if (client.connect("espClient", MQTT_USER, MQTT_PASS))
   {
     Serial.println(client.state());
     delay(500);
     client.subscribe("esp/topic");
+    publishMessage("esp/output", "Subscribed to topic");
     Serial.print("Subscribed to topic: ");
     Serial.println(topic);
   }
 
   Serial.begin(115200);
-  // pinMode(LED_PIN, OUTPUT);
   Serial.println("hi");
 
   if (!init_ACC())
@@ -130,23 +135,36 @@ void setup()
   motorEnable(true);
 }
 
+void publishMessage(char *topic, char *message)
+{
+  client.publish(topic, message);
+}
+
 bool openDoor(long steps, long speed)
 {
+  publishMessage("esp/output", "Opening door");
+  Serial.println("opening door");
   motorEnable(true);
   setMotorSpeed(speed);
   // with box 16 inches below door handle fulcrum, need 16.9 cord inches
   // pulled down, 11.2 inches of cord pulled up, so 5.7 inches of cord movement
   // 1200 steps per revolution
-  motorMoveTo(steps);
+  publishMessage("esp/output", "moving motor\n");
+  // motorMoveTo(-2000);
+  motorRunForward();
+  delay(2000);
+  motorStop();
+  delay(2000);
 
-  while (motorIsMoving())
+  uint32_t t0 = millis();
+  while (motorPosition() != steps && millis() - t0 < 10000)
   {
     client.loop();
     delay(5);
   }
 
   delay(2000); // wait for motor movement
-
+  publishMessage("esp/output", "wait for 30/movement\n");
   // get the average acceleration (accounts for general jittery stuff)
   float bx = 0, by = 0, bz = 0;
   float x, y, z;
@@ -166,7 +184,6 @@ bool openDoor(long steps, long speed)
   uint32_t start = millis();
   while (millis() - start < 30000)
   {
-    // i think i should be calling this but it might be a different client function
     client.loop();
     read_ACC(x, y, z);
     float change = sqrtf((x - bx) * (x - bx) + (y - by) * (y - by) + (z - bz) * (z - bz));
@@ -177,9 +194,10 @@ bool openDoor(long steps, long speed)
     }
     delay(20);
   }
-
-  motorMoveTo(-steps * 0.75);
-  while (motorIsMoving())
+  publishMessage("esp/output", "closing door\n");
+  motorMoveTo(0);
+  uint32_t t1 = millis();
+  while (motorPosition() != 0 && millis() - t1 < 10000)
   {
     client.loop();
     delay(5);
@@ -200,10 +218,6 @@ void loop()
     open -> wait for time, also check acc?
     locking -> run motor for x time, move to idle
 */
-
-  doorFacts = openDoor(3600, 1200);
-  while (true)
-    ;
 }
 // esp32
 // M1ddD00rs
