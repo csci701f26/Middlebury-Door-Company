@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WebSocket MQTT</title>
+  <script src="https://unpkg.com/mqtt@5.18.0/dist/mqtt.min.js"></script>
+</head>
+<body>
+  <label for="uname">Username:</label>
+  <input type="text" id="uname" name="uname"><br><br>
+  <label for="pword">Password:</label>
+  <input type="text" id="pword" name="pword"><br><br>
+  <label for="time">Milliseconds:</label>
+  <input type="text" id="time" name="time"><br><br>
+  <label for="speed">Speed:</label>
+  <input type="text" id="speed" name="speed"><br><br>
+  <button id="submitButton">Submit</button>
+</body>
+<script>
+    const clientId = 'mqttjs_' + Math.random().toString(16).substring(2, 10)
+    // Is this host address being converted somewhere? Are there additional packets I need to include that are not properly included?
+    const host = 'ws://73.17.42.163:9001/mqtt';
+
+    const button = document.getElementById("submitButton");
+    button.addEventListener("click", function() {
+      // client.publish('esp/output', 'Pressed button');
+      const options = {
+        clientId: clientId,
+        username: document.getElementById("uname").value,
+        password: document.getElementById("pword").value
+      }
+      console.log('Connecting mqtt client')
+      // console.log(document.getElementById("uname").value);
+      // console.log(document.getElementById("pword").value);
+
+      const client = mqtt.connect(host, options)
+
+      client.on('connect', () => {
+        console.log("connected");
+        client.publish('esp/output', 'web page connected');
+        const esp_in = document.getElementById("time").value + " " + document.getElementById("speed").value;
+        console.log(esp_in);
+        client.publish('esp/topic', esp_in);
+      })
+      client.stream.on('error', (err) => {
+        // console.log('Connection error: ', err)
+        console.error(err); // Full error object & stack trace
+        client.end();
+      })
+      client.on('reconnect', () => {
+        console.log('Reconnecting...');
+      })
+    })
+</script>
