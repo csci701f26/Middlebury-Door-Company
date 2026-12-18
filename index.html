@@ -11,10 +11,6 @@
   <input type="text" id="uname" name="uname"><br><br>
   <label for="pword">Password:</label>
   <input type="text" id="pword" name="pword"><br><br>
-  <label for="time">Milliseconds:</label>
-  <input type="text" id="time" name="time"><br><br>
-  <label for="speed">Speed:</label>
-  <input type="text" id="speed" name="speed"><br><br>
   <button id="submitButton">Submit</button>
 </body>
 <script>
@@ -31,17 +27,21 @@
         password: document.getElementById("pword").value
       }
       console.log('Connecting mqtt client')
-      // console.log(document.getElementById("uname").value);
-      // console.log(document.getElementById("pword").value);
 
       const client = mqtt.connect(host, options)
 
       client.on('connect', () => {
         console.log("connected");
         client.publish('esp/output', 'web page connected');
-        const esp_in = document.getElementById("time").value + " " + document.getElementById("speed").value;
-        console.log(esp_in);
-        client.publish('esp/topic', esp_in);
+        client.publish('esp/topic', "run motor");
+        button.textContent = "Opening door...";
+        button.disabled = true;
+        setTimeout(() => {
+            client.end(() => {
+            button.textContent = "Submit";
+            button.disabled = false;
+          });
+        }, 10000)
       })
       client.stream.on('error', (err) => {
         // console.log('Connection error: ', err)
