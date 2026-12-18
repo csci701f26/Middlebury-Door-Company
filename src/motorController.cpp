@@ -58,7 +58,7 @@ bool motorIsMoving()
     return stepper && stepper->isRunning();
 }
 
-int32_t motorPosition()
+int motorPosition()
 {
     return stepper ? stepper->getCurrentPosition() : 0;
 }

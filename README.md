@@ -6,9 +6,9 @@
 
 This senior project will build on both hardware and networking security aspects from multiple past CS classes, including Software Dev, Embedded Systems, and more. We will be building a physical system that interfaces with a door handle, and an accompanying application that communicates securely over Wifi to control the device.
 
-## Wiring Diagram
+## Project Poster
 
-![Wiring Diagram Here](images/Middlebury-Door-Company-circuit2.png)
+![Wiring Diagram Here](images/MDC-Poster.png)
 
 ## Bill of Materials
 
@@ -27,7 +27,7 @@ This senior project will build on both hardware and networking security aspects 
 
 ---
 
-## Progress Progression
+## Progress
 
 From the hardware perspective, we started wiring each component individually before creating and designing the enclosure, then combining them.
 
@@ -37,8 +37,21 @@ Accelerometer wiring:
 Motor + motor controller Wiring:
 ![Motor wiring](/images/sketchyWiring.jpeg)
 
+Final hardware wiring:
+![Hardware wiring](/images/doohickey.JPEG)
+
 Initial Box design:
 ![First Round of Box](/images/box-with-spool.jpeg)
+
+Final box design:
+![Final Box](/images/croppedBox.jpeg)
+
+Installed on door:
+![Box on door](/images/boxOnDoor.jpeg)
+
+---
+
+## Usage and Installation
 
 ---
 
