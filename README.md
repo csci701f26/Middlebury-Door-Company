@@ -69,3 +69,6 @@ Installed on door:
 ## Sources:
 
 https://github.com/gin66/FastAccelStepper
+https://www.datacamp.com/tutorial/mosquitto-docker
+https://www.emqx.com/en/blog/esp32-connects-to-the-free-public-mqtt-broker
+http://www.steves-internet-guide.com/publishing-mqtt-data-web-page/
